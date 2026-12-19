@@ -1,0 +1,1489 @@
+{
+  "rev": 1,
+  "questions": [
+    {
+      "id": "q_20260101_001",
+      "title": "夹具题 1",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_001/a.png",
+          "thumb": "q_20260101_001/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "4fbbb1ccdaa9481c19c201436fb49b6a1a2c8e366c6544697e3662e450ea1ecd"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 1 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_002",
+      "title": "夹具题 2",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_002/a.png",
+          "thumb": "q_20260101_002/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "b8e902b709a2f59e821d176c6b443e6a56ac13e5381db06b42963ea80903b603"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 2 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_003",
+      "title": "夹具题 3",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_003/a.png",
+          "thumb": "q_20260101_003/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "4d406e5a6ea9da37a51b5242f2a7fb81dd75e5a6c3c6877901edfaaac5cb7e05"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 3 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_004",
+      "title": "夹具题 4",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_004/a.png",
+          "thumb": "q_20260101_004/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "ea22a2e65d1c9b4410ef298a942c29ec88fdba39931b74c343f1f0ad7b98084b"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 4 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_005",
+      "title": "夹具题 5",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_005/a.png",
+          "thumb": "q_20260101_005/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "39ed63130cd6a646e039fa5922b2be80dd003bafd2f064e7b308e5e4240bbaa6"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 5 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_006",
+      "title": "夹具题 6",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_006/a.png",
+          "thumb": "q_20260101_006/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 6 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_007",
+      "title": "夹具题 7",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_007/a.png",
+          "thumb": "q_20260101_007/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "2aa1f39d710f802cd0579ec3d34b29b1b4c768d05677add953aef342046b2fa3"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 7 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_008",
+      "title": "夹具题 8",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_008/a.png",
+          "thumb": "q_20260101_008/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "66a595d6e3e873fad3194c6523cb04b4b6dc6abbc9c43db55d898cf5dbd5d8a9"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 8 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_009",
+      "title": "夹具题 9",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_009/a.png",
+          "thumb": "q_20260101_009/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 71,
+          "sha": "ec132bd20218ff1d88ab64cd219ac23c506d88a44ffaf3ad59e5c9c4f0ac8e10"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 9 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_010",
+      "title": "夹具题 10",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_010/a.png",
+          "thumb": "q_20260101_010/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "5ec2915434ac6a6f0b30a5c8531cb2813f222aa9420462f736e95cc56a2eb896"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 10 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_011",
+      "title": "夹具题 11",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_011/a.png",
+          "thumb": "q_20260101_011/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "fefcdf1d54f4f0f1bf86857ee498e3794439f3477e94266489d7fad72039026a"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 11 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_012",
+      "title": "夹具题 12",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_012/a.png",
+          "thumb": "q_20260101_012/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "0222670f1afb6f545ab46bbf05d1e70a4774526e378a82b91cacfb72efe88577"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 12 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_013",
+      "title": "夹具题 13",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_013/a.png",
+          "thumb": "q_20260101_013/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "aade075c2c5958df3798c3a7a8e629b3e6f59498f567bf2a21ad65276fff01b3"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 13 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_014",
+      "title": "夹具题 14",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_014/a.png",
+          "thumb": "q_20260101_014/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "7bc87c91f533a393acdfd7f4d2f5bb60e964ac2b6a46373168e2e4806a87b35d"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 14 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_015",
+      "title": "夹具题 15",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_015/a.png",
+          "thumb": "q_20260101_015/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "a863c02990119d5ac1b3044fdf794062da9080bb4d169fa929c9d9dfe1f4c53d"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 15 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_016",
+      "title": "夹具题 16",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_016/a.png",
+          "thumb": "q_20260101_016/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "f5eb064954221a7b9ef0ccf5ed514d6d7138a56aad2ecf3d307d883e7a8dfb26"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 16 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_017",
+      "title": "夹具题 17",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_017/a.png",
+          "thumb": "q_20260101_017/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "cdf3b0689c93c529fac8f74566d74d1967983fcdd83b971ee39689c6b94df34d"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 17 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_018",
+      "title": "夹具题 18",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_018/a.png",
+          "thumb": "q_20260101_018/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "35c06b0abe19ea855f369df0a1a86e07ce2779efd8e7621cb6346232ce86b7ab"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 18 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_019",
+      "title": "夹具题 19",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_019/a.png",
+          "thumb": "q_20260101_019/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "cb0fe8bc67a96f92b8d10990b880aa15c2b033da834bd1b996a86e65ee388383"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 19 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "q_20260101_020",
+      "title": "夹具题 20",
+      "status": "inbox",
+      "tags": {
+        "topics": [
+          "t01"
+        ],
+        "chapters": [
+          "c01"
+        ]
+      },
+      "images": [
+        {
+          "file": "q_20260101_020/a.png",
+          "thumb": "q_20260101_020/a_w2.jpg",
+          "role": "both",
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "bytes": 72,
+          "sha": "242d0657d232e32382f8025130e36f52c17dace101c3e5c9c2b0b35a3ea6cc95"
+        }
+      ],
+      "difficulty": 2.5,
+      "quality": 5,
+      "source": "",
+      "note": "",
+      "custom": {
+        "ratedWith": {
+          "version": "v0.6.3",
+          "anchorSet": "A0",
+          "at": "2026-01-01T00:00:00.000Z"
+        },
+        "qualityDims": {
+          "rubric": "v0.6.3",
+          "d": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "adj": 0
+        },
+        "transcript": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这是夹具第 20 题的题干，用于健康检查测试。"
+            }
+          ],
+          "diagrams": []
+        },
+        "analyses": [
+          {
+            "id": "p1",
+            "text": "夹具解析",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "basedOn": {
+              "version": 1,
+              "at": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        ],
+        "activeAnalysis": "p1"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "idSeq": {
+      "20260101": 20
+    },
+    "hideAnswers": false,
+    "defaultImageRole": "both"
+  },
+  "scoring": {
+    "difficulty": {
+      "label": "难度",
+      "min": 1,
+      "max": 5,
+      "step": 0.5
+    },
+    "quality": {
+      "label": "质量",
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "dims": [
+        {
+          "key": "d1",
+          "max": 1
+        },
+        {
+          "key": "d2",
+          "max": 1
+        },
+        {
+          "key": "d3",
+          "max": 1
+        },
+        {
+          "key": "d4",
+          "max": 0.75
+        },
+        {
+          "key": "d5",
+          "max": 0.5
+        },
+        {
+          "key": "d6",
+          "max": 0.5
+        },
+        {
+          "key": "d7",
+          "max": 0.25
+        }
+      ]
+    }
+  },
+  "rubric": {
+    "version": "v0.6.3",
+    "anchorSet": "A0",
+    "anchors": {}
+  },
+  "taxonomy": {
+    "topics": {
+      "terms": []
+    },
+    "chapters": {
+      "terms": []
+    }
+  }
+}

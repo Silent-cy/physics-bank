@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>物理题库</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-name">物理题库</span>
+    <span id="statLine" class="stat-line"></span>
+  </div>
+  <div class="top-actions">
+    <button id="btnUpload" class="btn primary">＋ 上传题目</button>
+    <button id="btnDupes" class="btn" title="和库里已存的题比对，找出重复（以题干文字为准，纯本地）">查重</button>
+    <button id="btnTaxonomy" class="btn">管理类目</button>
+    <details class="top-menu">
+      <summary class="btn ghost">更多 ▾</summary>
+      <div class="tm-panel">
+        <button id="btnBackup" class="tm-item" title="立即备份整库（题图+解析）">备份</button>
+        <button id="btnTrash" class="tm-item" title="查看/恢复/彻底删除回收站里的题">回收站</button>
+        <button id="btnHelp" class="tm-item">说明</button>
+        <button id="btnShutdown" class="tm-item danger">停止服务</button>
+      </div>
+    </details>
+  </div>
+</header>
+
+<!-- 搜索行独立吸顶（sticky 参考 body，不受 .filters 滚动出界限制） -->
+<div class="search-bar">
+  <div class="search-row">
+    <div class="search-field">
+      <input id="q" class="search" type="text" placeholder="搜索题干 / 备注 / 来源 / 标签 / 题号…（空格分隔多个词，要全部命中）" autocomplete="off">
+      <button id="btnClearQ" class="search-btn clear" type="button" title="清空搜索词" aria-label="清空搜索词">×</button>
+      <button id="btnSearch" class="search-btn go" type="button" title="搜索（回车也可以）" aria-label="搜索"><span class="ico-search"></span></button>
+    </div>
+    <button id="btnReset" class="btn ghost">重置筛选</button>
+  </div>
+</div>
+<section class="filters">
+  <div class="filter-quick">
+    <span id="resultLine" class="result-line"></span>
+    <span id="activeFilters" class="active-inline"></span>
+  </div>
+  <div id="groupFilters" class="group-filters"></div>
+  <div class="filter-row" id="filterMore">
+    <span id="scoreFilters" class="score-filters"></span>
+    <label class="mini">排序
+      <select id="sort">
+        <option value="newest">最新入库</option>
+        <option value="oldest">最早入库</option>
+        <option value="qdesc">质量 高 → 低</option>
+        <option value="qasc">质量 低 → 高</option>
+        <option value="ddesc">难度 高 → 低</option>
+        <option value="dasc">难度 低 → 高</option>
+      </select>
+    </label>
+    <label class="mini">评分
+      <select id="rateFilter" title="按质量分 / 难度星各自的评分状态筛选">
+        <option value="">全部</option>
+        <option value="both">两轴都已评</option>
+        <option value="qualityOnly">只评了质量</option>
+        <option value="difficultyOnly">只评了难度</option>
+        <option value="none">都没评</option>
+      </select>
+    </label>
+    <label class="mini">解析
+      <select id="analysisFilter" title="按是否已有答案解析筛选">
+        <option value="">全部</option>
+        <option value="has">有解析</option>
+        <option value="none">无解析</option>
+      </select>
+    </label>
+    <label class="mini">标签匹配
+      <select id="tagMode" title="全部 = 勾选的都要符合；任一 = 符合一个即可（每组可在「管理类目」单独设置）">
+        <option value="exact">全部符合</option>
+        <option value="broad">满足任一</option>
+      </select>
+    </label>
+    <label class="mini check" title="勾选父章时，自动带出该章下所有子考点的题（默认开）"><input id="includeChildren" type="checkbox" checked> 含子考点</label>
+    <label class="mini check"><input id="showArchived" type="checkbox"> 显示归档</label>
+    <label class="mini check" title="题干改过但解析没跟着更新，或评分档案与当前标准 / 锚点集对不上"><input id="onlyStale" type="checkbox"> 仅看待核对 <span id="staleCount" class="dim mono"></span></label>
+    <button id="btnBatchMode" class="btn" title="开启后卡片左上角出现勾选框，可批量改标签/状态/备注等">☑ 批量选择</button>
+    <button id="btnCartMode" class="btn" title="开启后卡片左上角出现「＋ 加入」按钮，点一下把题目放进右侧试题篮；关闭后按钮隐藏">🛒 加入试题</button>
+  </div>
+</section>
+
+<main id="grid" class="grid"></main>
+
+<!-- 批量操作：浮动操作条（选中题后出现） -->
+<div id="batchBar" class="batch-bar hidden">
+  <label class="batch-select-all"><input id="batchAll" type="checkbox"> 全选当前筛选</label>
+  <span id="batchCount" class="batch-count">已选 0</span>
+  <span class="batch-actions">
+    <select id="batchOp" class="batch-op">
+      <option value="addTag">加标签</option>
+      <option value="removeTag">移标签</option>
+      <option value="setStatus">改状态</option>
+      <option value="appendNote">追加备注</option>
+      <option value="setSource">设出处</option>
+      <option value="clearScore">清除评分</option>
+      <option value="trash">移入回收站</option>
+    </select>
+    <!-- 标签操作：组 + 标签 两个下拉（标签随组联动） -->
+    <select id="batchGroup" class="batch-field batch-tagfield" title="标签组"></select>
+    <select id="batchTag" class="batch-field batch-tagfield" title="标签"></select>
+    <!-- 状态：有限枚举，直接下拉选 -->
+    <select id="batchStatus" class="batch-field batch-statusfield" title="状态">
+      <option value="inbox">inbox · 待整理</option>
+      <option value="active">active · 进行中</option>
+      <option value="archived">archived · 已归档</option>
+    </select>
+    <!-- 备注 / 出处 / 回收原因：自由文本 -->
+    <input id="batchText" class="batch-field batch-textfield" placeholder="内容（依操作而定）">
+    <button id="batchPreview" class="btn primary small">预览</button>
+    <button id="batchCancel" class="btn ghost small">取消选择</button>
+  </span>
+</div>
+
+<div id="empty" class="empty hidden">
+  <div class="empty-icon">▤</div>
+  <h2>题库还是空的</h2>
+  <p>点右上角「上传题目」，电脑上拖图、手机上拍照选图都行。<br>一次选一张最省事，之后随时可以补图、打标签、打分、写备注。</p>
+</div>
+
+<!-- 题目详情 -->
+<div id="detail" class="overlay hidden">
+  <div class="detail-shell">
+    <div class="detail-head">
+      <button id="btnPrevQ" class="nav-arrow prev" type="button" title="上一题"><i></i></button>
+      <button id="btnNextQ" class="nav-arrow next" type="button" title="下一题"><i></i></button>
+      <span class="id-label">题号</span>
+      <button id="dId" class="id-copy" type="button" title="点击复制题号">
+        <span id="dIdText" class="mono"></span><span id="dIdIco" class="id-copy-ico">⧉</span>
+      </button>
+      <span id="dDirty" class="dirty hidden">● 未保存</span>
+      <button id="btnCopyHandoff" class="btn small" style="margin-left:auto" title="复制一段可交给任意对话的接手指引">交给AI</button>
+      <button id="detailClose" class="icon-btn" title="关闭">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="viewer">
+        <div id="imgStage" class="img-stage"></div>
+        <div id="transcriptPanel" class="transcript-panel">
+          <div class="tr-head">
+            <b id="trTitle">题目全文转录</b>
+            <span class="hint" id="trHint"></span>
+            <button id="btnAiAnalysis" class="btn ghost small" title="复制解析提示词（自动带上当前页码），交给任意对话生成并写回这一页">AI解析</button>
+            <button id="btnToggleAnalysis" class="btn small" title="在转录内容与答案解析之间切换">答案解析</button>
+            <button id="btnEditContent" class="btn ghost small" title="在网页上直接修改 / 录入文字（也可双击文字区）">✎ 编辑文字</button>
+            <button id="btnCopyTranscript" class="btn small" title="复制题干文字 + 示意图；粘贴到 Word 时选「保留源格式」">复制全文</button>
+            <button id="btnCropDiagram" class="btn ghost small" title="重裁当前选中的示意图（先点一下转录区的图选中它）">框选示意图</button>
+            <button id="btnAddDiagram" class="btn ghost small" title="在题图上拖框，新增一张转录示意图">＋ 示意图</button>
+            <button id="btnCopyAnalysis" class="btn small hidden">复制解析</button>
+            <button id="btnAddAnswerImage" class="btn ghost small hidden">＋ 上传答案截图</button>
+          </div>
+          <div id="transcriptBody" class="tr-body"></div>
+          <input id="answerImageInput" type="file" accept="image/*" multiple class="hidden">
+        </div>
+        <div class="viewer-actions">
+          <button id="btnAddImage" class="btn small">＋ 给这题补一张图</button>
+          <select id="imgPicker" class="va-select hidden" title="切换题目图片"></select>
+          <select id="imgRole" class="va-select hidden" title="这张图的角色"></select>
+          <button id="btnZoomOut" class="btn ghost small">－</button>
+          <button id="btnZoomIn" class="btn ghost small">＋</button>
+          <span id="zoomLabel" class="mono dim"></span>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <label class="field"><span>标题（可选，方便列表辨认）</span><input id="dTitleInput" placeholder="例：2024 全国甲卷 · 传送带动能定理"></label>
+        <div id="scoreEditors"></div>
+        <div id="ratedMeta" class="rated-meta"></div>
+        <label class="field"><span>题目来源</span><input id="dSource" placeholder="例：2024 全国甲卷 第 25 题 / 某校月考 / 自编"></label>
+        <div id="dTags" class="tag-editor"></div>
+        <label class="field grow"><span>备注 · 好在哪 / 出处 / 任何补充（可编辑，我也能直接改）</span>
+          <textarea id="dNote" placeholder="例：好在多物体系统里动能定理不需要拆内力，设问能暴露「把系统动能写成单个物体」的典型错误。来源：……"></textarea>
+        </label>
+        <div class="sidebar-actions">
+          <button id="btnSave" class="btn primary">保存</button>
+          <button id="btnArchive" class="btn ghost">归档</button>
+          <button id="btnDuplicate" class="btn ghost" title="复制标签 / 转录 / 解析 / 图片，生成一道独立的新题 —— 题干要大改时用它">⧉ 复制为副本</button>
+          <button id="btnDelete" class="btn danger">删除</button>
+        </div>
+        <p class="hint">改动会在<b>关闭本弹层时自动保存</b>，「保存」按钮仍可随时手动存。备注、转录文字、解析文字都是明文存在 <code>data/state.json</code> 里的自由文本，既能在网页上直接改，也能把题号发给我改。</p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- 上传 -->
+<div id="uploadModal" class="overlay hidden">
+  <div class="modal">
+    <div class="modal-head"><h2>上传题目图片</h2><button id="uploadClose" class="icon-btn">×</button></div>
+    <div class="modal-body">
+      <div id="dropZone" class="drop-zone">
+        点这里选图，或把图片拖进来<br><span class="dim">电脑上可拖多张；手机上点这里会出现「拍照 / 从相册选」</span>
+      </div>
+      <div id="uploadPreview" class="upload-preview"></div>
+      <div class="upload-options">
+        <label><input type="radio" name="upMode" value="separate" checked> 每张图各建一道题（默认，适合一题一张截图）</label>
+        <label><input type="radio" name="upMode" value="merge"> 这些图合并成一道题（题面 + 答案分开存时用）</label>
+        <label class="mini">图片角色
+          <select id="upRole">
+            <option value="both">题面和答案在同一张（默认）</option>
+            <option value="stem">题面</option>
+            <option value="answer">答案 / 解析</option>
+            <option value="other">其他补充图</option>
+          </select>
+        </label>
+      </div>
+      <div id="uploadProgress" class="progress hidden"></div>
+    </div>
+    <div class="modal-foot">
+      <button id="btnStartUpload" class="btn primary" disabled>开始上传</button>
+      <button id="btnCancelUpload" class="btn ghost">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 查重结果 -->
+<div id="dupModal" class="overlay hidden">
+  <div class="modal wide">
+    <div class="modal-head"><h2 id="dupTitle">查重</h2><button id="dupClose" class="icon-btn">×</button></div>
+    <div class="modal-body">
+      <p id="dupSub" class="hint"></p>
+      <div id="dupProgress" class="progress hidden"></div>
+      <div id="dupList" class="dup-list"></div>
+    </div>
+    <div class="modal-foot">
+      <span id="dupStat" class="hint" style="margin-right:auto"></span>
+      <button id="dupRescan" class="btn ghost">重新扫描</button>
+      <button id="btnDupDone" class="btn primary">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 类目管理 -->
+<div id="taxModal" class="overlay hidden">
+  <div class="modal wide">
+    <div class="modal-head"><h2>管理类目</h2><button id="taxClose" class="icon-btn">×</button></div>
+    <div class="modal-body">
+      <p class="hint">三组类目互相独立，一题可挂多个。改名只改显示名、编号不变，老题上的标签会跟着变；删除会把该标签从所有题上移除。</p>
+      <div id="taxGroups" class="tax-groups"></div>
+      <div class="tax-add-group">
+        <input id="newGroupKey" placeholder="新组英文 key，例：year">
+        <input id="newGroupLabel" placeholder="新组显示名，例：年份">
+        <button id="btnAddGroup" class="btn small">＋ 新增一组类目</button>
+      </div>
+      <p class="hint">新增的组会立刻出现在筛选栏和题目侧边栏里 —— 这是留给你后续需求的扩展口，不用改代码。</p>
+    </div>
+    <div class="modal-foot"><button id="btnTaxDone" class="btn primary">完成</button></div>
+  </div>
+</div>
+
+<!-- 说明 -->
+<!-- 标签选择器：把三组预置词条收纳到一个窗口里 -->
+<div id="tagPickerModal" class="overlay hidden">
+  <div class="modal wide">
+    <div class="modal-head"><h2>选择标签 · 新增词条</h2><button id="tagPickerClose" class="icon-btn">×</button></div>
+    <div class="modal-body">
+      <input id="tagPickerSearch" class="search" type="search" placeholder="搜索已有词条…" autocomplete="off">
+      <div id="tagPickerGroups" class="tag-picker-groups"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="hint" style="margin-right:auto">侧栏只显示已选中的标签；新增词条随「保存」一起写入词表</span>
+      <button id="btnTagPickerDone" class="btn primary">完成</button>
+    </div>
+  </div>
+</div>
+
+<div id="helpModal" class="overlay hidden">
+  <div class="modal">
+    <div class="modal-head"><h2>怎么用</h2><button id="helpClose" class="icon-btn">×</button></div>
+    <div class="modal-body help">
+      <h3>电脑</h3>
+      <p>双击桌面的「物理题库（无窗口）」启动，浏览器打开 <code>http://127.0.0.1:8788</code>。启动后没有黑窗口，服务在后台运行；要停止点顶部「更多」里的「停止服务」，或运行项目目录里的 <code>stop.bat</code>。</p>
+      <h3>题库统计</h3>
+      <p id="helpStats" class="mono dim">读取中…</p>
+      <h3>手机</h3>
+      <p>手机和电脑连<b>同一个 WiFi</b>，浏览器输入下面这个地址，就能上传、看图、按标签搜题：<br>
+        <code id="lanAddr">读取中…</code><br>
+        建议「添加到主屏幕」。第一次启动 Windows 弹防火墙时要勾「专用网络」；电脑休眠后手机会连不上。</p>
+      <h3>两条评分轴</h3>
+      <p><b>难度</b> 1–5 星（1★ 起），步长 <b>0.5 星</b>，以高中物理题目整体标定，<b>不以高考题为标准</b>。<br>
+         <b>质量</b> 0–5 分（0 分合法），步长 <b>0.1 分</b>，以全国卷真题整体水平当尺子；真题并非全部满分，足够好的模拟题照样高分。</p>
+      <p>两轴互相独立、方向都是越高越难 / 越好；各用 1–5 五个整数刻度配锚点题比较落档，小数 / 半星只作档内偏向。<b>只看题面，附带的答案与解析不参与评分</b>；完全错题不入库、不打分。目前尚无锚点题，分数视为暂定值。</p>
+      <p id="rubricLine">正在读取当前评分标准版本…</p>
+      <h3>数据在哪</h3>
+      <p><code>data/state.json</code> 是全部元数据（明文），<code>data/images/</code> 是原图，<code>data/thumbs/</code> 是缩略图。整个 <code>physics-bank</code> 文件夹拷走就是完整备份。移除图片或删除题目时，保存后服务器上的图片副本会一并删除（你自己电脑里的原始照片不受影响）。</p>
+      <h3>AI 编辑</h3>
+      <p>系统里没有任何 AI 按钮、不联网、不用 API key。你想让我改备注或补打分，把题号发我即可，我会用 <code>agent/wb.mjs</code> 或直接改 <code>state.json</code>，页面 1~2 秒自动刷新。</p>
+    </div>
+    <div class="modal-foot"><button id="btnHelpDone" class="btn primary">知道了</button></div>
+  </div>
+</div>
+
+<!-- 行内图组：选择这一组横排显示哪些示意图 -->
+<div id="figPickerModal" class="overlay hidden">
+  <div class="modal">
+    <div class="modal-head"><h2>选择图组里的示意图</h2><button id="figPickerClose" class="icon-btn" title="关闭">×</button></div>
+    <div class="modal-body">
+      <p class="hint">勾选要放进这一组横排的示意图；顺序按示意图的添加顺序排列，图组在文字中的位置用编辑区的 ↑ / ↓ 调整。</p>
+      <div id="figPickerList" class="fig-pick-list"></div>
+    </div>
+    <div class="modal-foot"><button id="figPickerDone" class="btn primary">确定</button></div>
+  </div>
+</div>
+
+<!-- 公式源码编辑：点击转录区公式图片打开，改完即替换对应段落源码并重新渲染 -->
+<div id="formulaModal" class="overlay hidden">
+  <div class="modal formula-modal" tabindex="-1">
+    <div class="modal-head"><h2>修改公式</h2><button id="formulaClose" class="icon-btn" title="关闭">×</button></div>
+    <div class="modal-body">
+      <p class="hint">直接点公式里的数字或字母就能改（Backspace 可删）；先点公式里要插入的位置，再用下方按钮加新内容；鼠标移到根号上可改次数 / 去掉根号，分数 / 根号也可点 × 删除整块。</p>
+      <div id="formulaTools" class="formula-tools">
+        <span class="formula-tools-label">插入：</span>
+        <button type="button" class="fe-tool-btn" data-fe-insert="text" title="在光标处插入新的字母或数字">＋ 字母/数字</button>
+        <button type="button" class="fe-tool-btn" data-fe-insert="sup" title="在光标处挂一个上标（如 x²）">x² 上标</button>
+        <button type="button" class="fe-tool-btn" data-fe-insert="sub" title="在光标处挂一个下标">x₂ 下标</button>
+        <button type="button" class="fe-tool-btn" data-fe-insert="frac" title="插入一个新分数">a/b 分数</button>
+        <button type="button" class="fe-tool-btn" data-fe-insert="sqrt" title="插入一个新根号">√ 根号</button>
+      </div>
+      <div id="formulaEdit" class="formula-edit" aria-label="可视化公式编辑器"></div>
+      <div class="formula-preview-label">最终效果预览</div>
+      <div id="formulaPreview" class="formula-preview"></div>
+      <details id="formulaAdv" class="formula-adv">
+        <summary>高级：直接改公式源码（认识线性写法时再用）</summary>
+        <textarea id="formulaSrc" class="formula-src" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <div class="formula-adv-row">
+          <span class="hint">常用：<code>\sqrt(2gh)</code> <code>\frac(a+b)(c+d)</code> 上标 <code>^2</code> 下标 <code>W_A</code></span>
+          <button id="formulaReextract" class="btn ghost small hidden" type="button">按源码重新生成可视化编辑</button>
+        </div>
+      </details>
+    </div>
+    <div class="modal-foot">
+      <button id="formulaCancel" class="btn ghost" type="button">取消</button>
+      <button id="formulaApply" class="btn primary" type="button">应用修改</button>
+    </div>
+  </div>
+</div>
+
+<input id="filePick" type="file" accept="image/*" multiple hidden>
+<input id="filePickAppend" type="file" accept="image/*" multiple hidden>
+
+<!-- 非模态右抽屉：批量预览 + 回收站 -->
+<div id="drawerMask" class="drawer-mask hidden"></div>
+<!-- 知识点树：左侧常驻固定栏（册 → 章 → 节 → 考点） -->
+<aside id="treeModal" class="tree-sidebar">
+  <div class="tree-side-head"><h2>🌳 知识点树</h2></div>
+  <div class="tree-side-body">
+    <p class="hint">册 → 章 → 节 → 考点。点每行 <code>›</code> 筛题。</p>
+    <div class="tree-tabs">
+      <button id="tabBoard" class="btn small">覆盖率看板</button>
+      <button id="tabAssign" class="btn small">手动归纳</button>
+    </div>
+    <div id="treeBoard"></div>
+    <div id="treeAssign" class="hidden"></div>
+  </div>
+</aside>
+
+<aside id="drawer" class="drawer hidden">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">预览</h3>
+    <button id="drawerClose" class="btn ghost small">×</button>
+  </div>
+  <div id="drawerBody" class="drawer-body"></div>
+  <div id="drawerFoot" class="drawer-foot"></div>
+</aside>
+
+<!-- 试题篮（组卷车）：右侧长条悬浮栏 -->
+<button id="cartTab" class="cart-tab empty" type="button" title="打开试题篮（已选题目可按顺序导出 Word）">
+  <span class="cart-tab-label">试题篮</span>
+  <span id="cartTabCount" class="cart-tab-count">0</span>
+</button>
+<aside id="cartPanel" class="cart-panel hidden" aria-label="试题篮">
+  <div class="cart-head">
+    <div class="cart-title">试题篮 <span id="cartCount" class="cart-count">0 题</span></div>
+    <button id="cartClose" class="icon-btn" type="button" title="收起">×</button>
+  </div>
+  <div class="cart-tip">点卡片左上角「＋」加入；长按条目可上下拖动调整顺序，编号即试卷题号</div>
+  <div id="cartList" class="cart-list"></div>
+  <div id="cartEmpty" class="cart-empty">试题篮是空的。<br>直接在卡片左上角点「＋ 加入」，把这次要组卷的题目选进来。</div>
+  <div class="cart-foot">
+    <button id="cartClear" class="btn ghost small" type="button" title="清空试题篮里的全部题目">清空</button>
+    <button id="cartExport" class="btn primary small" type="button" title="按当前顺序导出为可编辑的 Word 文档">导出 Word</button>
+  </div>
+</aside>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="formula.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
