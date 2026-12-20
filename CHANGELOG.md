@@ -12,6 +12,8 @@
 - 新增界面预览图 `screenshots/main.png`。
 - 修复：`bad-orphan-dir` 测试夹具依赖空目录，Git 不跟踪空目录导致克隆后测试 16/18；补 `.gitkeep` 后 18/18。
 - 新增站点内「说明」弹窗完整使用指南（原「怎么用」小弹窗升级）。
+- 修正「零依赖」表述：核心程序零 npm 依赖，但 Windows 辅助脚本有外部依赖（`开启外网访问.bat` 需第三方 `cloudflared`，`netfix.bat` 用 `netsh` 等），README 新增「外网访问（可选）」一节和脚本依赖表。
+- 清理脚本硬编码：`start-hidden.vbs` 改为相对路径（不再写死含用户名的绝对路径）；`开启外网访问.bat` 改为依次在环境变量 `CLOUDFLARED` → 项目目录 → `PATH` → 作者路径找 `cloudflared.exe`，并去掉提示里的登录账号名。
 
 ### 2026-12-18 · 试题篮与一键导出 Word
 

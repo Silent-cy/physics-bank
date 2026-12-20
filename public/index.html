@@ -275,7 +275,7 @@
     <div class="modal-head"><h2>使用说明 · 关于本项目</h2><button id="helpClose" class="icon-btn">×</button></div>
     <div class="modal-body help">
       <h3>这是什么</h3>
-      <p>本地优先的物理题库管理工具：<b>上传题目截图 → 打标签 → 双轴评分 → 文字转录与解析 → 搜索查重 → 组卷导出 Word</b>。数据全部保存在本机 <code>data/</code> 目录；零第三方依赖、不联网、无遥测、不内置 AI。开源仓库：<code>github.com/Silent-cy/physics-bank</code>（MIT）。</p>
+      <p>本地优先的物理题库管理工具：<b>上传题目截图 → 打标签 → 双轴评分 → 文字转录与解析 → 搜索查重 → 组卷导出 Word</b>。数据全部保存在本机 <code>data/</code> 目录；核心程序零 npm 依赖（只要 Node.js 18+）、自身不联网、无遥测、不内置 AI。开源仓库：<code>github.com/Silent-cy/physics-bank</code>（MIT）。</p>
 
       <h3>启动与停止</h3>
       <p>运行 <code>npm start</code>（即 <code>node server.mjs</code>）或双击 <code>start.bat</code> 启动，浏览器访问 <code>http://127.0.0.1:8788</code>；换端口用环境变量 <code>WB_PORT</code>。停止：终端按 Ctrl+C，或双击 <code>stop.bat</code>（页面「说明」旁的「停止服务」按钮也可）。首次启动会自动创建 <code>data/state.json</code>。</p>
@@ -327,7 +327,8 @@
       <p>所有内容都可以自己改：类目与词条在「管理类目」里改；标签、评分、备注、转录、解析、公式在详情页直接改；评分标准与解析格式标准是 <code>docs/</code> 下的 Markdown 文件，直接编辑即可（改完同步 <code>state.json</code> 里的 <code>rubric.file</code> / <code>analysisFormat.file</code>）。数据为明文 JSON，也可用命令行 <code>agent/wb.mjs</code> 修改，页面 1~2 秒自动刷新。更新记录见仓库根目录 <code>CHANGELOG.md</code>。</p>
 
       <h3>AI 与联网说明</h3>
-      <p>系统本身不含 AI、不联网、不用 API key。想用 AI 代写解析或评分：点「AI 解析 / 交给 AI」复制一段带题号的提示词，粘给任意大模型对话，让它按提示词用命令行写回（<code>node agent/wb.mjs analysis …</code>），页面自动刷新。</p>
+      <p>系统本身不含 AI、不发起外部网络请求、不用 API key。想用 AI 代写解析或评分：点「AI 解析 / 交给 AI」复制一段带题号的提示词，粘给任意大模型对话，让它按提示词用命令行写回（<code>node agent/wb.mjs analysis …</code>），页面自动刷新。</p>
+      <p>想在外网访问（可选，仅 Windows 脚本）：双击 <code>开启外网访问.bat</code> —— 需要本机装有第三方 <code>cloudflared</code>（不在仓库内，找不到会提示），它通过 Cloudflare 临时隧道把本机服务暴露到公网；关闭用 <code>关闭外网访问.bat</code>。开启前请先在 <code>data/.auth</code> 写好「账号:密码」，否则任何人拿到地址都能访问你的题库。</p>
     </div>
     <div class="modal-foot"><button id="btnHelpDone" class="btn primary">知道了</button></div>
   </div>

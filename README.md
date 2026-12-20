@@ -1,7 +1,7 @@
 # 物理题库（Physics Bank）
 
 > 本地优先的物理题库管理工具：**传图 → 标签 → 双轴评分 → 转录 / 解析 → 查重 → 一键组卷导出 Word**。
-> 数据全在本机，零第三方依赖，一个 Node 进程 + 浏览器就够；**类目、评分、转录、解析、公式、标准文件——全部可以自己编辑**。
+> 数据全在本机，核心程序**零 npm 依赖**（只要 Node.js 18+），一个 Node 进程 + 浏览器就够；**类目、评分、转录、解析、公式、标准文件——全部可以自己编辑**。
 
 ![界面预览（题目区已打码）](screenshots/main.png)
 
@@ -80,6 +80,16 @@
 | Word 导出 | 浏览器端**纯 JS 拼 OOXML（zip）**生成 `.docx`，不依赖第三方库，图片内嵌 |
 | 测试 | Node 内置 `node:test`：18 项单元测试（约 0.6s），合成 fixture 放 `test/fixtures/` |
 
+**以上指核心程序（`server.mjs` / `lib/` / `agent/` / `public/`）——不 `npm install`，只用 Node 内置模块。** 仓库里的 Windows 辅助脚本另有依赖，单独列出：
+
+| 脚本 | 额外依赖 | 说明 |
+|---|---|---|
+| `start.bat` / `start-hidden.bat` | Windows 自带 `where` / `netstat` / `findstr`；系统 PATH 里没有 Node 时会兜底找 WorkBuddy 自带的 Node（找不到就报错退出） | 启动 / 检测服务；macOS、Linux 直接用 `npm start` |
+| `start-hidden.vbs` | Windows Script Host（系统自带） | 无窗口启动 `start-hidden.bat` |
+| `stop.bat` | Windows 自带 `netstat` / `taskkill` | 按 8788 端口精确停服务 |
+| `开启外网访问.bat` / `关闭外网访问.bat` | **第三方 `cloudflared.exe`（Cloudflare Tunnel 客户端，需自行下载，不在本仓库内）** + 系统自带 `curl` / `taskkill` | 把本机服务通过 Cloudflare 临时隧道暴露到公网；`关闭外网访问.bat` 会结束本机所有 `cloudflared.exe` 进程 |
+| `netfix.bat` | Windows 自带 `netsh` | 可选的网络修复工具：把 WLAN 的 DNS 改为 119.29.29.29 / 114.114.114.114、MTU 改 1350（会改系统网络设置，按需使用） |
+
 常用接口（均为 JSON）：`/api/state`（读写题库）、`/api/upload`、`/api/events`（SSE）、`/api/batch/*`、`/api/trash/*`、`/api/dupes/*`、`/api/backup/*`、`/api/health` 相关。
 
 ## 快速开始
@@ -102,7 +112,21 @@ npm start            # 即 node server.mjs；也可以直接 node server.mjs
 服务默认监听 `0.0.0.0`。页面右上角「说明 → 手机」显示当前局域网地址（形如 `http://192.168.x.x:8788`），手机浏览器打开即可拍照上传、搜题、看图。
 
 - Windows 首次启动若弹防火墙提示，勾「专用网络」并允许。
-- 想在外网使用请自行内网穿透 / 隧道，并**务必设置访问密码**（见下方环境变量）。
+- 想让不在同一 Wi-Fi 的手机也能用，见下面的「外网访问」；**暴露到公网前务必设置访问密码**（`WB_AUTH` 或 `WB_TOKEN`，见下方环境变量）。
+
+### 外网访问（可选，仅 Windows 脚本）
+
+仓库带两个现成脚本，通过 **Cloudflare 临时隧道（`trycloudflare.com`）** 把本机服务暴露到公网：
+
+1. **先准备 `cloudflared.exe`**（第三方，本仓库不含）：到 Cloudflare 官网下载 Windows 版 cloudflared，放到项目目录，或加入 `PATH`，或设置环境变量 `CLOUDFLARED` 指向它。
+2. **设访问密码**（强烈建议）：在项目目录建 `data/.auth`，内容为一行 `账号:密码`（例如 `me:一个长口令`）；非本机请求打开页面会要求 Basic Auth 登录。也可用环境变量 `WB_AUTH=user:pass`（优先于文件）。
+3. 双击 **`开启外网访问.bat`**：先检查本机服务（没跑就后台启动），再用 cloudflared 建隧道；窗口里会打印一个 `https://xxx.trycloudflare.com` 地址，手机浏览器打开它即可。
+4. 停止：关掉那个黑窗口，或双击 **`关闭外网访问.bat`**（结束本机所有 `cloudflared.exe` 进程）。
+
+注意事项：
+- 隧道地址**每次启动都会变**；电脑休眠 / 断网即断。
+- 流量经过 Cloudflare 的服务器，只适合自己临时用，别把地址和密码发给别人；嫌麻烦就不要开。
+- 脚本里 `cloudflared` 的查找顺序：环境变量 `CLOUDFLARED` → 项目目录 → `PATH` → `D:\RJ\cloudflared\cloudflared.exe`（作者本机路径，找不到会提示安装）。
 
 ### 环境变量（都可选）
 
@@ -175,7 +199,7 @@ CHANGELOG.md        更新记录
 ## 数据与隐私
 
 - 全部数据都在本机 `data/` 目录：`state.json` 是明文 JSON，题目图片在 `data/images/<题号>/`，**原图字节不作任何修改**。
-- 程序不联网、不上传第三方、无遥测、无 AI 调用、不需要 API Key。
+- **核心程序自身不联网**、不上传第三方、无遥测、无 AI 调用、不需要 API Key。唯一会主动连外网的情况是你自己双击「开启外网访问.bat」时，由第三方 `cloudflared` 建立 Cloudflare 临时隧道（不必需，也不随程序自动运行）。
 - 备份 = 拷走整个 `physics-bank` 目录即可；题目数据不会进入本仓库。
 - 把服务暴露到公网前请设置 `WB_TOKEN` 或 `WB_AUTH`；默认无口令只适合本机 / 受信任局域网。
 
@@ -189,7 +213,7 @@ CHANGELOG.md        更新记录
 
 **Q：手机打不开？** 确认手机与电脑同一 Wi-Fi，地址用页面「说明 → 手机」里的局域网 IP；Windows 防火墙要给 Node 放行「专用网络」。
 
-**Q：需要联网或 API Key 吗？** 运行时不联网。想用 AI 代写解析，点「交给 AI」复制提示词，自己去任意大模型对话里用——程序本身不调 API。
+**Q：需要联网或 API Key 吗？** 核心程序运行时不发起任何外部网络请求、不需要 API Key；唯一例外是可选的外网访问脚本（需自备 `cloudflared`，由你手动开启）。想用 AI 代写解析，点「交给 AI」复制提示词，自己去任意大模型对话里用——程序本身不调 API。
 
 **Q：支持 OCR 自动识别文字吗？** 不支持，转录靠手工或 AI 写好后用命令写回。
 
