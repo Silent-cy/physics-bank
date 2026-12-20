@@ -709,7 +709,7 @@ function renderGrid() {
   if (!$('#detail').classList.contains('hidden')) updateNavButtons();
   const noQuestion = !activeQuestions().length;
   $('#empty').classList.toggle('hidden', !(noQuestion || arr.length === 0));
-  const intro = '点右上角「上传题目」，电脑上拖图、手机上拍照选图都行。<br>一次选一张最省事，之后随时可以补图、打标签、打分、写备注。';
+  const intro = '点右上角「上传题目」，电脑上拖图、手机上拍照选图都行。<br>上传后打标签、评分、写转录与解析，再到「🛒 加入试题」组卷导出 Word；完整功能介绍点顶栏「说明」查看。';
   if (noQuestion) {
     $('#empty').querySelector('h2').textContent = '题库还是空的';
     $('#empty').querySelector('p').innerHTML = intro;
