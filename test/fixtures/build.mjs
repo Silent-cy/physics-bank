@@ -89,7 +89,12 @@ function writeCase(name, mutate) {
 
 writeCase('normal');
 writeCase('bad-missing-image');   // 物理文件已删（见 writeCase 内），IMAGE_MISSING
-writeCase('bad-orphan-dir', (st, root) => { fs.mkdirSync(path.join(root, 'data', 'images', 'q_orphan_001'), { recursive: true }); }); // ORPHAN
+writeCase('bad-orphan-dir', (st, root) => {
+  // 孤儿目录：放一个 .gitkeep 占位，否则 Git 不跟踪空目录，克隆后该夹具会消失、测试失败
+  const d = path.join(root, 'data', 'images', 'q_orphan_001');
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, '.gitkeep'), '');
+}); // ORPHAN
 writeCase('bad-sha', (st) => { st.questions[5].images[0].sha = '0'.repeat(64); });    // SHA_MISMATCH (deep)
 writeCase('bad-difficulty', (st) => { st.questions[7].difficulty = 4.35; });           // BAD_DIFFICULTY
 writeCase('bad-dims', (st) => { st.questions[9].quality = 4.0; });                     // DIMS_SUM_OFF (Σ=5)
